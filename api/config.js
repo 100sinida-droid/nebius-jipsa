@@ -38,12 +38,20 @@ export default async function handler(req, res) {
   let models = [];
   if (cfg.mode === 'live') models = await liveModels(cfg);
 
+  // If the default model is not offered by this Token Factory project, point the UI at
+  // the first available model (unless NEBIUS_MODEL was set explicitly).
+  let effectiveModel = cfg.model;
+  const explicitModel = String(process.env.NEBIUS_MODEL ?? '').trim();
+  if (cfg.mode === 'live' && models.length > 0 && !models.includes(effectiveModel) && !explicitModel) {
+    effectiveModel = models[0];
+  }
+
   return sendJson(res, 200, {
     mode: cfg.mode,
     demo: cfg.mode === 'demo',
     nebiusConfigured: Boolean(cfg.nebiusKey),
     tavilyConfigured: Boolean(cfg.tavilyKey),
-    model: cfg.model,
+    model: effectiveModel,
     models: models.slice(0, 80),
     topics: TOPICS,
     presets: PRESETS,

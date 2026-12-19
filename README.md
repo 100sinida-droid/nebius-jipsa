@@ -49,7 +49,8 @@ Authorization: Bearer $NEBIUS_API_KEY
 
 - Client: [`lib/nebius.js`](./lib/nebius.js) — plain `fetch`, no SDK, no router/proxy. Base URL defaults to `https://api.tokenfactory.nebius.com/v1` and is configurable only via `NEBIUS_BASE_URL`.
 - Agent loop: [`lib/agent.js`](./lib/agent.js) — up to `MAX_AGENT_STEPS` (default 6) completions per request with tool calling; tool results are fed back with `tool_call_id`, then the model returns a structured JSON briefing.
-- Model catalogue: [`api/config.js`](./api/config.js) calls `GET /v1/models` and the UI shows a model dropdown (default `meta-llama/Llama-3.3-70B-Instruct`, override with `NEBIUS_MODEL`).
+- Model catalogue: [`api/config.js`](./api/config.js) calls `GET /v1/models` and the UI shows a model dropdown (default `meta-llama/Llama-3.3-70B-Instruct`, override with `NEBIUS_MODEL`). Because the dropdown is filled from the live model list, any model available to your Token Factory project can be selected.
+- Endpoint note: docs use the global `https://api.tokenfactory.nebius.com/v1`; the Token Factory console's code snippet may show a regional endpoint such as `https://api.tokenfactory.eu-south1.nebius.com/v1`. JIPSA works with either — set `NEBIUS_BASE_URL` to the value shown in your console if it differs.
 - Error mapping: 401/403 → auth error, 429 → rate limited, 404 → model not found, network → 504, all with clear Korean messages.
 
 ## 4. How Tavily is used
@@ -137,7 +138,7 @@ npm run verify
 |---|---|---|---|
 | `NEBIUS_API_KEY` | **Live mode** | — | Nebius Token Factory API key (Bearer). Without it the app runs in example mode. |
 | `NEBIUS_MODEL` | No | `meta-llama/Llama-3.3-70B-Instruct` | Model id; the UI also lists `/v1/models`. |
-| `NEBIUS_BASE_URL` | No | `https://api.tokenfactory.nebius.com/v1` | OpenAI-compatible base URL (direct connection only). |
+| `NEBIUS_BASE_URL` | No | `https://api.tokenfactory.nebius.com/v1` | OpenAI-compatible base URL (direct connection only). Set the regional URL shown in the console (e.g. `…eu-south1.nebius.com/v1`) if it differs. |
 | `TAVILY_API_KEY` | Recommended | — | Enables `web_search` / `extract` tools and `/api/search` live results. |
 | `MAX_AGENT_STEPS` | No | `6` | Agent loop limit (2–10). |
 | `RATE_LIMIT_MAX` | No | `30` | Requests per window per IP (per warm instance). |
