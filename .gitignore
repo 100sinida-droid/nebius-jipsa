@@ -1,0 +1,16 @@
+# dependencies (none required, kept for safety)
+node_modules/
+
+# local secrets — never commit
+.env
+.env.*
+!.env.example
+
+# tooling / editor / OS
+.vercel
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+.idea/
+.vscode/
